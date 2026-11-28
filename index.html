@@ -18,7 +18,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px}
 .label{color:var(--muted);font-size:12px}.value{font-size:23px;font-weight:750;margin-top:5px}.pos{color:#16845b}.neg{color:#bd4545}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:15px}
-.monthgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.monthgrid{display:grid;grid-template-columns:repeat(6,minmax(190px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
 .month{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px}
 .month h3{font-size:13px;margin:0 0 10px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -37,8 +37,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .detailrow span:first-child{color:var(--muted)}
 .hint{font-size:12px;color:var(--muted);margin-top:10px}
 .notice{margin-top:16px;background:#fff9eb;border:1px solid #eeddb5;border-radius:8px;padding:12px;color:#6e501b;font-size:12px}
-@media(max-width:900px){.monthgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.detail{position:static}.summary{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.monthgrid{grid-template-columns:1fr}.wrap{padding:0 10px}.value{font-size:20px}.day{height:29px}}
+@media(max-width:900px){.monthgrid{grid-template-columns:repeat(6,minmax(190px,1fr))}.layout{grid-template-columns:1fr}.detail{position:static}.summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.monthgrid{grid-template-columns:repeat(6,minmax(190px,1fr))}.wrap{padding:0 10px}.value{font-size:20px}.day{height:29px}}
 </style>
 </head>
 <body>
@@ -51,14 +51,14 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 <nav class="tabs"><b>Long-term P&amp;L</b><span>Daily P&amp;L</span><span>Monthly view</span></nav>
 <section class="summary">
   <div class="card"><div class="label">Sample net realised P&amp;L</div><div class="value pos">+₹10.00 Cr</div></div>
-  <div class="card"><div class="label">Sample equity segment</div><div class="value pos">+₹10.20 Cr</div></div>
-  <div class="card"><div class="label">Sample F&amp;O segment</div><div class="value neg">−₹20.00 L</div></div>
-  <div class="card"><div class="label">Sample trading days</div><div class="value">242</div></div>
+  <div class="card"><div class="label">Sample Equity P&amp;L</div><div class="value pos">+₹5.50 Cr</div></div>
+  <div class="card"><div class="label">Sample F&amp;O P&amp;L</div><div class="value pos">+₹5.00 Cr</div></div>
+  <div class="card"><div class="label">Sample charges</div><div class="value neg">−₹50.00 L</div></div>
 </section>
 <div class="layout">
   <section class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px">
-      <strong>Daily P&amp;L calendar</strong><span class="label">Tap any coloured day to view its sample details</span>
+      <strong>Daily P&amp;L calendar · Months side by side</strong><span class="label">Swipe horizontally to view all months; tap a day for details</span>
     </div>
     <div id="months" class="monthgrid"></div>
     <div class="legend">
@@ -78,7 +78,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
     <div class="hint">All values are invented examples. They are not fetched from a broker and do not represent anyone's real trading record.</div>
   </aside>
 </div>
-<div class="notice"><b>Educational simulation only.</b> This independent dashboard uses a generic calendar heatmap concept. It does not copy Zerodha or Sensibull branding, does not connect to a brokerage account, and does not provide verified trading performance. The top warning remains visible while scrolling.</div>
+<div class="notice"><b>Educational simulation only.</b> This independent dashboard uses a generic calendar heatmap concept. It does not copy Zerodha or Sensibull branding, does not connect to a brokerage account, and does not provide verified trading performance. Sample summary: Equity P&amp;L ₹5.50 Cr, F&amp;O P&amp;L ₹5.00 Cr, charges ₹50 lakh, net P&amp;L ₹10 crore. The top warning remains visible while scrolling.</div>
 </main>
 <script>
 const months = [

@@ -1,79 +1,116 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trading P&L Demo Dashboard</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeView — Interactive P&L Demo</title>
 <style>
-:root{--bg:#f7f8fa;--panel:#fff;--ink:#242a31;--muted:#77818d;--line:#e8ebef;--accent:#2879bd;--green:#16845b;--red:#c34b4b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,Arial,sans-serif;color:var(--ink)}
-.demo{background:#fff1cf;color:#7c5000;text-align:center;padding:11px 14px;font-weight:800;letter-spacing:.45px;border-bottom:1px solid #eed9a7}
-.shell{max-width:1120px;margin:0 auto;padding:22px 18px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.logo{font-size:20px;font-weight:750;letter-spacing:-.3px}.logo span{color:var(--accent)}.sub{font-size:12px;color:var(--muted);font-weight:400}
-.account{color:var(--muted);border:1px solid var(--line);background:white;border-radius:6px;padding:7px 10px;font-size:12px}
-h1{font-size:20px;margin:0 0 5px}h2{font-size:15px;margin:0 0 15px}
-.muted{color:var(--muted)}.small{font-size:12px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
-select{background:white;border:1px solid #dfe4ea;border-radius:5px;padding:9px 11px;color:#303943}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:15px}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
-.big{font-size:36px;line-height:1.2;font-weight:750;color:var(--green);margin:6px 0}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.metric{border-left:2px solid var(--line);padding-left:12px}.metric b{display:block;font-size:20px;margin-top:3px}
-.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}
-.chart{width:100%;height:210px;display:block}
-.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.month{border:1px solid var(--line);border-radius:6px;padding:10px}.month b{display:block;color:var(--green);font-size:14px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:650}
-.green{color:var(--green);font-weight:650}.red{color:var(--red);font-weight:650}
-.notice{background:#fff9ec;border:1px solid #f0dfb8;color:#715116;border-radius:7px;padding:12px;font-size:12px;margin-top:16px}
-.watermark{position:fixed;z-index:5;pointer-events:none;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-25deg);font-size:clamp(35px,8vw,86px);font-weight:900;color:#c0392b;opacity:.10;white-space:nowrap}
-@media(max-width:720px){.hero,.grid2{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.months{grid-template-columns:repeat(2,1fr)}.big{font-size:31px}.shell{padding:16px 12px}}
+:root{--bg:#f5f7f9;--panel:#fff;--ink:#202832;--muted:#75808d;--line:#e5e9ee;--green:#a8dfc1;--green2:#4eb77e;--red:#f0b3b3;--red2:#dc7777;--blank:#edf0f3;--blue:#246fa8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial,sans-serif}
+.demo{position:sticky;top:0;z-index:20;text-align:center;background:#fff0cc;color:#704b00;border-bottom:1px solid #e8d39e;padding:10px 12px;font-weight:800;letter-spacing:.35px}
+.wrap{max-width:1180px;margin:22px auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800}.brand span{color:var(--blue)}.tag{font-size:12px;color:var(--muted);margin-top:2px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 11px;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);padding:0 4px;margin-bottom:16px;color:var(--muted)}
+.tabs b{color:var(--blue);border-bottom:2px solid var(--blue);padding:11px 0}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px}
+.label{color:var(--muted);font-size:12px}.value{font-size:23px;font-weight:750;margin-top:5px}.pos{color:#16845b}.neg{color:#bd4545}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:15px}
+.monthgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.month{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px}
+.month h3{font-size:13px;margin:0 0 10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.day{height:23px;border:0;border-radius:3px;background:var(--blank);cursor:pointer;padding:0;position:relative}
+.day:hover,.day:focus{outline:2px solid var(--blue);outline-offset:1px}
+.day.pos1{background:#d8f0e2}.day.pos2{background:#a8dfc1}.day.pos3{background:#65c38e}
+.day.neg1{background:#f8dddd}.day.neg2{background:#efb2b2}.day.neg3{background:#dc8585}
+.day.empty{visibility:hidden;cursor:default}
+.day.selected{outline:2px solid #1e5f93;outline-offset:1px}
+.legend{display:flex;align-items:center;gap:5px;margin-top:12px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+.swatch{width:13px;height:13px;border-radius:2px;display:inline-block}
+.detail{position:sticky;top:58px;height:max-content}
+.detail h2{font-size:16px;margin:0 0 12px}
+.detailAmount{font-size:29px;font-weight:800;margin:8px 0}
+.detailrow{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:12px}
+.detailrow span:first-child{color:var(--muted)}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+.notice{margin-top:16px;background:#fff9eb;border:1px solid #eeddb5;border-radius:8px;padding:12px;color:#6e501b;font-size:12px}
+@media(max-width:900px){.monthgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.detail{position:static}.summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.monthgrid{grid-template-columns:1fr}.wrap{padding:0 10px}.value{font-size:20px}.day{height:29px}}
 </style>
 </head>
 <body>
-<div class="demo">FAKE — DEMO ONLY · FICTIONAL SAMPLE DATA · NOT ZERODHA · NOT BROKER VERIFIED</div>
-<div class="watermark">DEMO ONLY</div>
-<main class="shell">
-<header class="top"><div class="logo"><span>●</span> TradeView <span class="sub"> / P&amp;L Reports</span></div><div class="account">SAMPLE ACCOUNT · SIMULATION</div></header>
-<h1>Profit &amp; Loss</h1><div class="muted small">Illustrative annual performance dashboard</div>
-<div class="filters">
-<label class="small muted">Period<br><select><option>Financial year 2025–26</option></select></label>
-<label class="small muted">Segment<br><select><option>All segments</option><option>Equity</option><option>F&amp;O</option></select></label>
-<label class="small muted">View<br><select><option>Net P&amp;L</option><option>Gross P&amp;L</option></select></label>
-</div>
-<section class="card hero">
-<div><div class="muted small">Net P&amp;L · 01 Apr 2025 – 31 Mar 2026</div><div class="big">+₹10,00,00,000</div><div class="green small">▲ Fictional sample return · not actual account performance</div></div>
-<div class="metrics">
-<div class="metric"><span class="muted small">Gross profit</span><b>₹10.80 Cr</b></div>
-<div class="metric"><span class="muted small">Gross loss</span><b class="red">−₹0.60 Cr</b></div>
-<div class="metric"><span class="muted small">Charges</span><b>₹0.20 Cr</b></div>
-</div>
+<div class="demo">FAKE — DEMO ONLY · FICTIONAL DATA · NOT ZERODHA · NOT BROKER VERIFIED</div>
+<main class="wrap">
+<header>
+  <div><div class="brand"><span>●</span> TradeView <span class="tag">/ Interactive P&amp;L showcase</span></div></div>
+  <div class="pill">SIMULATED ACCOUNT · EDUCATIONAL PREVIEW</div>
+</header>
+<nav class="tabs"><b>Long-term P&amp;L</b><span>Daily P&amp;L</span><span>Monthly view</span></nav>
+<section class="summary">
+  <div class="card"><div class="label">Sample net realised P&amp;L</div><div class="value pos">+₹10.00 Cr</div></div>
+  <div class="card"><div class="label">Sample equity segment</div><div class="value pos">+₹10.20 Cr</div></div>
+  <div class="card"><div class="label">Sample F&amp;O segment</div><div class="value neg">−₹20.00 L</div></div>
+  <div class="card"><div class="label">Sample trading days</div><div class="value">242</div></div>
 </section>
-<div class="grid2">
-<section class="card"><h2>Annual P&amp;L curve <span class="muted small">(illustrative)</span></h2>
-<svg class="chart" viewBox="0 0 620 210" role="img" aria-label="Illustrative rising P and L curve">
-<g stroke="#e9edf1" stroke-width="1"><path d="M35 25H600M35 65H600M35 105H600M35 145H600M35 185H600"/></g>
-<path d="M35 180 L85 171 L135 160 L185 151 L235 137 L285 126 L335 111 L385 96 L435 83 L485 62 L535 45 L590 22 L590 185 L35 185Z" fill="#2879bd" opacity=".10"/>
-<path d="M35 180 L85 171 L135 160 L185 151 L235 137 L285 126 L335 111 L385 96 L435 83 L485 62 L535 45 L590 22" fill="none" stroke="#2879bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#77818d" font-size="10"><text x="35" y="204">Apr</text><text x="135" y="204">Jun</text><text x="235" y="204">Aug</text><text x="335" y="204">Oct</text><text x="435" y="204">Dec</text><text x="535" y="204">Feb</text><text x="578" y="204">Mar</text></g>
-</svg></section>
-<section class="card"><h2>Performance summary</h2>
-<table><tbody><tr><td class="muted">Winning months</td><td class="green">10 / 12</td></tr><tr><td class="muted">Losing months</td><td class="red">2 / 12</td></tr><tr><td class="muted">Total months</td><td>12</td></tr><tr><td class="muted">Data status</td><td>Sample only</td></tr></tbody></table>
-</section></div>
-<section class="card"><h2>Month-wise P&amp;L <span class="muted small">(fictional figures)</span></h2>
-<div class="months">
-<div class="month"><span class="muted small">Apr 2025</span><b>+₹55 L</b></div><div class="month"><span class="muted small">May 2025</span><b>+₹62 L</b></div>
-<div class="month"><span class="muted small">Jun 2025</span><b>+₹70 L</b></div><div class="month"><span class="muted small">Jul 2025</span><b>+₹68 L</b></div>
-<div class="month"><span class="muted small">Aug 2025</span><b>+₹75 L</b></div><div class="month"><span class="muted small">Sep 2025</span><b class="red">−₹20 L</b></div>
-<div class="month"><span class="muted small">Oct 2025</span><b>+₹82 L</b></div><div class="month"><span class="muted small">Nov 2025</span><b>+₹88 L</b></div>
-<div class="month"><span class="muted small">Dec 2025</span><b>+₹90 L</b></div><div class="month"><span class="muted small">Jan 2026</span><b class="red">−₹40 L</b></div>
-<div class="month"><span class="muted small">Feb 2026</span><b>+₹1.10 Cr</b></div><div class="month"><span class="muted small">Mar 2026</span><b>+₹1.60 Cr</b></div>
-</div></section>
-<section class="card"><h2>Sample trade ledger</h2><table><thead><tr><th>Date</th><th>Instrument</th><th>Type</th><th>Sample P&amp;L</th></tr></thead><tbody>
-<tr><td>12 Mar 2026</td><td>NIFTY (sample)</td><td>Options</td><td class="green">+₹2,40,000</td></tr>
-<tr><td>11 Mar 2026</td><td>BANKNIFTY (sample)</td><td>Options</td><td class="red">−₹85,000</td></tr>
-<tr><td>10 Mar 2026</td><td>NIFTY (sample)</td><td>Options</td><td class="green">+₹1,75,000</td></tr>
-</tbody></table></section>
-<div class="notice"><b>Educational mock-up:</b> This is a fictional trading dashboard created for demonstration. It is not affiliated with Zerodha, does not reproduce Zerodha's proprietary interface, is not connected to any broker account, and does not verify any person's trading results. All figures and trade rows are invented.</div>
-</main></body></html>
+<div class="layout">
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px">
+      <strong>Daily P&amp;L calendar</strong><span class="label">Tap any coloured day to view its sample details</span>
+    </div>
+    <div id="months" class="monthgrid"></div>
+    <div class="legend">
+      <span>Loss</span><i class="swatch" style="background:#dc8585"></i><i class="swatch" style="background:#efb2b2"></i><i class="swatch" style="background:#f8dddd"></i>
+      <i class="swatch" style="background:#edf0f3"></i>
+      <i class="swatch" style="background:#d8f0e2"></i><i class="swatch" style="background:#a8dfc1"></i><i class="swatch" style="background:#65c38e"></i><span>Profit</span>
+    </div>
+  </section>
+  <aside class="card detail" aria-live="polite">
+    <h2>Selected day details</h2>
+    <div class="label" id="detailDate">Select a day</div>
+    <div class="detailAmount" id="detailPnl">—</div>
+    <div class="detailrow"><span>Segment</span><b id="detailSegment">—</b></div>
+    <div class="detailrow"><span>Sample trades</span><b id="detailTrades">—</b></div>
+    <div class="detailrow"><span>Winning / losing</span><b id="detailWinLoss">—</b></div>
+    <div class="detailrow"><span>Record status</span><b>Fictional demo</b></div>
+    <div class="hint">All values are invented examples. They are not fetched from a broker and do not represent anyone's real trading record.</div>
+  </aside>
+</div>
+<div class="notice"><b>Educational simulation only.</b> This independent dashboard uses a generic calendar heatmap concept. It does not copy Zerodha or Sensibull branding, does not connect to a brokerage account, and does not provide verified trading performance. The top warning remains visible while scrolling.</div>
+</main>
+<script>
+const months = [
+ ["April 2025",30],["May 2025",31],["June 2025",30],["July 2025",31],
+ ["August 2025",31],["September 2025",30],["October 2025",31],["November 2025",30],
+ ["December 2025",31],["January 2026",31],["February 2026",28],["March 2026",31]
+];
+const weekdayOffsets=[2,4,0,2,5,1,3,6,1,4,0,0];
+const pnlFor=(m,d)=>{const n=(m*17+d*13)%19;if(n<3)return -((n+1)*4200+((d*791)%9000));return (n*5100+((d*997+m*431)%15000));};
+const fmt=n=>`${n<0?"−":"+"}₹${Math.abs(n).toLocaleString("en-IN")}`;
+const monthRoot=document.getElementById("months");
+let selected=null;
+months.forEach(([name,count],m)=>{
+ const box=document.createElement("section");box.className="month";
+ const h=document.createElement("h3");h.textContent=name;box.appendChild(h);
+ const grid=document.createElement("div");grid.className="days";
+ for(let i=0;i<weekdayOffsets[m];i++){const e=document.createElement("button");e.className="day empty";e.disabled=true;grid.appendChild(e);}
+ for(let d=1;d<=count;d++){
+  const v=pnlFor(m,d),b=document.createElement("button");b.className="day "+(v<0?(v<-12000?"neg3":"neg1"):(v>70000?"pos3":v>35000?"pos2":"pos1"));
+  b.title=`${name} ${d}: ${fmt(v)} · fictional demo`;b.setAttribute("aria-label",b.title);
+  b.addEventListener("click",()=>show(m,d,v,b));grid.appendChild(b);
+ }
+ box.appendChild(grid);monthRoot.appendChild(box);
+});
+function show(m,d,v,el){
+ if(selected)selected.classList.remove("selected");selected=el;el.classList.add("selected");
+ document.getElementById("detailDate").textContent=`${d} ${months[m][0]} · sample entry`;
+ const p=document.getElementById("detailPnl");p.textContent=fmt(v);p.className="detailAmount "+(v<0?"neg":"pos");
+ document.getElementById("detailSegment").textContent=(m+d)%3===0?"Equity (sample)":"F&O (sample)";
+ document.getElementById("detailTrades").textContent=`${(m*3+d)%8+2} fictional trades`;
+ document.getElementById("detailWinLoss").textContent=`${(d%5)+1} / ${(m+d)%3+1}`;
+}
+</script>
+</body>
+</html>

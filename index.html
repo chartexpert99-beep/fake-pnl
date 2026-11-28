@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trading P&L Demo Dashboard</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--ink:#242a31;--muted:#77818d;--line:#e8ebef;--accent:#2879bd;--green:#16845b;--red:#c34b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,Arial,sans-serif;color:var(--ink)}
+.demo{background:#fff1cf;color:#7c5000;text-align:center;padding:11px 14px;font-weight:800;letter-spacing:.45px;border-bottom:1px solid #eed9a7}
+.shell{max-width:1120px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.logo{font-size:20px;font-weight:750;letter-spacing:-.3px}.logo span{color:var(--accent)}.sub{font-size:12px;color:var(--muted);font-weight:400}
+.account{color:var(--muted);border:1px solid var(--line);background:white;border-radius:6px;padding:7px 10px;font-size:12px}
+h1{font-size:20px;margin:0 0 5px}h2{font-size:15px;margin:0 0 15px}
+.muted{color:var(--muted)}.small{font-size:12px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
+select{background:white;border:1px solid #dfe4ea;border-radius:5px;padding:9px 11px;color:#303943}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:15px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.big{font-size:36px;line-height:1.2;font-weight:750;color:var(--green);margin:6px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border-left:2px solid var(--line);padding-left:12px}.metric b{display:block;font-size:20px;margin-top:3px}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}
+.chart{width:100%;height:210px;display:block}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.month{border:1px solid var(--line);border-radius:6px;padding:10px}.month b{display:block;color:var(--green);font-size:14px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:650}
+.green{color:var(--green);font-weight:650}.red{color:var(--red);font-weight:650}
+.notice{background:#fff9ec;border:1px solid #f0dfb8;color:#715116;border-radius:7px;padding:12px;font-size:12px;margin-top:16px}
+.watermark{position:fixed;z-index:5;pointer-events:none;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-25deg);font-size:clamp(35px,8vw,86px);font-weight:900;color:#c0392b;opacity:.10;white-space:nowrap}
+@media(max-width:720px){.hero,.grid2{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.months{grid-template-columns:repeat(2,1fr)}.big{font-size:31px}.shell{padding:16px 12px}}
+</style>
+</head>
+<body>
+<div class="demo">FAKE — DEMO ONLY · FICTIONAL SAMPLE DATA · NOT ZERODHA · NOT BROKER VERIFIED</div>
+<div class="watermark">DEMO ONLY</div>
+<main class="shell">
+<header class="top"><div class="logo"><span>●</span> TradeView <span class="sub"> / P&amp;L Reports</span></div><div class="account">SAMPLE ACCOUNT · SIMULATION</div></header>
+<h1>Profit &amp; Loss</h1><div class="muted small">Illustrative annual performance dashboard</div>
+<div class="filters">
+<label class="small muted">Period<br><select><option>Financial year 2025–26</option></select></label>
+<label class="small muted">Segment<br><select><option>All segments</option><option>Equity</option><option>F&amp;O</option></select></label>
+<label class="small muted">View<br><select><option>Net P&amp;L</option><option>Gross P&amp;L</option></select></label>
+</div>
+<section class="card hero">
+<div><div class="muted small">Net P&amp;L · 01 Apr 2025 – 31 Mar 2026</div><div class="big">+₹10,00,00,000</div><div class="green small">▲ Fictional sample return · not actual account performance</div></div>
+<div class="metrics">
+<div class="metric"><span class="muted small">Gross profit</span><b>₹10.80 Cr</b></div>
+<div class="metric"><span class="muted small">Gross loss</span><b class="red">−₹0.60 Cr</b></div>
+<div class="metric"><span class="muted small">Charges</span><b>₹0.20 Cr</b></div>
+</div>
+</section>
+<div class="grid2">
+<section class="card"><h2>Annual P&amp;L curve <span class="muted small">(illustrative)</span></h2>
+<svg class="chart" viewBox="0 0 620 210" role="img" aria-label="Illustrative rising P and L curve">
+<g stroke="#e9edf1" stroke-width="1"><path d="M35 25H600M35 65H600M35 105H600M35 145H600M35 185H600"/></g>
+<path d="M35 180 L85 171 L135 160 L185 151 L235 137 L285 126 L335 111 L385 96 L435 83 L485 62 L535 45 L590 22 L590 185 L35 185Z" fill="#2879bd" opacity=".10"/>
+<path d="M35 180 L85 171 L135 160 L185 151 L235 137 L285 126 L335 111 L385 96 L435 83 L485 62 L535 45 L590 22" fill="none" stroke="#2879bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#77818d" font-size="10"><text x="35" y="204">Apr</text><text x="135" y="204">Jun</text><text x="235" y="204">Aug</text><text x="335" y="204">Oct</text><text x="435" y="204">Dec</text><text x="535" y="204">Feb</text><text x="578" y="204">Mar</text></g>
+</svg></section>
+<section class="card"><h2>Performance summary</h2>
+<table><tbody><tr><td class="muted">Winning months</td><td class="green">10 / 12</td></tr><tr><td class="muted">Losing months</td><td class="red">2 / 12</td></tr><tr><td class="muted">Total months</td><td>12</td></tr><tr><td class="muted">Data status</td><td>Sample only</td></tr></tbody></table>
+</section></div>
+<section class="card"><h2>Month-wise P&amp;L <span class="muted small">(fictional figures)</span></h2>
+<div class="months">
+<div class="month"><span class="muted small">Apr 2025</span><b>+₹55 L</b></div><div class="month"><span class="muted small">May 2025</span><b>+₹62 L</b></div>
+<div class="month"><span class="muted small">Jun 2025</span><b>+₹70 L</b></div><div class="month"><span class="muted small">Jul 2025</span><b>+₹68 L</b></div>
+<div class="month"><span class="muted small">Aug 2025</span><b>+₹75 L</b></div><div class="month"><span class="muted small">Sep 2025</span><b class="red">−₹20 L</b></div>
+<div class="month"><span class="muted small">Oct 2025</span><b>+₹82 L</b></div><div class="month"><span class="muted small">Nov 2025</span><b>+₹88 L</b></div>
+<div class="month"><span class="muted small">Dec 2025</span><b>+₹90 L</b></div><div class="month"><span class="muted small">Jan 2026</span><b class="red">−₹40 L</b></div>
+<div class="month"><span class="muted small">Feb 2026</span><b>+₹1.10 Cr</b></div><div class="month"><span class="muted small">Mar 2026</span><b>+₹1.60 Cr</b></div>
+</div></section>
+<section class="card"><h2>Sample trade ledger</h2><table><thead><tr><th>Date</th><th>Instrument</th><th>Type</th><th>Sample P&amp;L</th></tr></thead><tbody>
+<tr><td>12 Mar 2026</td><td>NIFTY (sample)</td><td>Options</td><td class="green">+₹2,40,000</td></tr>
+<tr><td>11 Mar 2026</td><td>BANKNIFTY (sample)</td><td>Options</td><td class="red">−₹85,000</td></tr>
+<tr><td>10 Mar 2026</td><td>NIFTY (sample)</td><td>Options</td><td class="green">+₹1,75,000</td></tr>
+</tbody></table></section>
+<div class="notice"><b>Educational mock-up:</b> This is a fictional trading dashboard created for demonstration. It is not affiliated with Zerodha, does not reproduce Zerodha's proprietary interface, is not connected to any broker account, and does not verify any person's trading results. All figures and trade rows are invented.</div>
+</main></body></html>
